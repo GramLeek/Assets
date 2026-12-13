@@ -1023,7 +1023,7 @@
     const status=$("supplyStatus");
     $("effectiveSupply").textContent="—";
     delay(1300).then(async()=>{
-      const res=await fetch(CONFIG.toncenter+"/jetton/masters?address="+CONFIG.contract+"&limit=1");
+      const res=await fetch(CONFIG.toncenter+"/jetton/masters?address="+CONFIG.contract+"&limit=1&offset=0");
       if(!res.ok)return;
       const master=masterRows(await res.json())[0],amount=numberRaw(master?.total_supply??master?.totalSupply);
       if(amount>0)$("effectiveSupply").textContent=human(amount/10**CONFIG.decimals)+" LEEK";
@@ -1960,7 +1960,7 @@
   let lastScanData=null;
 
   function renderScan(data){
-    lastScanData=data;showEvidence(data);
+    lastScanData=data;showEvidence(data);if(data.address===CONFIG.contract)$("effectiveSupply").textContent=human(data.totalRaw/10**CONFIG.decimals)+" LEEK";
     $("scanTop10").textContent=data.top10.toFixed(2)+"%";$("scanLargest").textContent=data.largest.toFixed(2)+"%";$("scanWallets").textContent=data.rows.length+(data.rows.length>=100?"+":"");
     let level="Low",title=tr("verdictLow"),copy=tr("verdictLowText");
     if(data.top10>=55){level="High";title=tr("verdictHigh");copy=tr("verdictHighText")}

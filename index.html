@@ -2,11 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#060806" />
-  <meta name="description" content="Play the public prototype of LEEKed IN on GRAM. Gameplay is off-chain for now; the token-burn mechanic is not live. Public TON wallet data is shown separately." />
-  <title>GramLeek — LEEKed IN</title>
-  <script src="https://telegram.org/js/telegram-web-app.js?63"></script>
+  <meta name="description" content="Meet GramLeek, the unofficial inspector of TON. Get Telegram stickers, inspect jetton holders and play LEEKed IN."/>
+  <title>GramLeek — TON’s Unofficial Inspector</title>
+  <meta property="og:image" content="https://gramleek.xyz/hq/city.webp">
+  <meta property="og:title" content="GramLeek — TON’s Unofficial Inspector">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="hq/16.webp">
+  <link rel="preload" as="image" href="hq/city.webp">
+  
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,500&display=swap');
 
@@ -336,6 +341,7 @@
     .result-status{min-height:18px;margin-top:7px;color:var(--muted);font-size:.62rem;line-height:1.35}.result-status.good{color:var(--acid)}.result-status.error{color:var(--danger)}
     @media(max-width:620px){.result-claim{padding:8px;margin-top:8px}.result-claim-head{display:block}.result-claim-head span{display:block;max-width:none;margin-top:3px;text-align:left}.result-claim-form{grid-template-columns:1fr 1fr}.result-claim-form .rank-submit{grid-column:1/-1;width:100%}}
   </style>
+<link rel="stylesheet" href="hq/desk.css">
 </head>
 <body>
   <noscript><style>.boot-sequence{display:none!important}</style></noscript>
@@ -355,14 +361,14 @@
   <a class="skip-link" href="#play">Skip to game</a>
 
   <header class="shell site-nav">
-    <a class="brand" href="#play" aria-label="GramLeek home">
-      <span class="brand-orb" id="brandOrb"><img src="Logo.png" alt="" id="brandLogo" /><span class="brand-fallback">L</span></span>
+    <a class="brand" href="#home" aria-label="GramLeek home">
+      <span class="brand-orb" id="brandOrb"><img src="hq/16.webp" alt="" id="brandLogo" /><span class="brand-fallback">L</span></span>
       <span class="brand-copy"><strong>GRAMLEEK</strong><span>GAME // PROTOTYPE // CHAIN DATA</span></span>
     </a>
-    <div class="nav-signal">PUBLIC PROTOTYPE <b>0.9</b> // BUILDING IN THE OPEN</div>
+    <nav class="sections"><a data-ru="Стикеры" href="#stickers">Stickers</a><a href="#gramleaks">GramLeaks</a><a data-ru="Игра" href="#play">Arcade</a><a data-ru="Рейтинг" href="#ranking">Ranks</a><a href="#proof">$LEEK</a></nav><div class="nav-signal">PUBLIC PROTOTYPE <b>0.9</b> // BUILDING IN THE OPEN</div>
     <div class="nav-actions">
       <a class="nav-direct trade" href="https://dedust.io/coins/EQAmoQqDz6woBJ1dvwFl14PHdD6CE3eVMd58INFRKp3n9Ycw" target="_blank" rel="noopener noreferrer">TRADE</a>
-      <a class="nav-direct" href="https://t.me/LeekCafe" target="_blank" rel="noopener noreferrer">CAFÉ</a>
+      <a class="nav-direct" href="https://t.me/LeekCafe" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
       <span class="live-chip" id="navLive">0 KILLS THIS RUN</span>
       <button class="icon-btn" id="installBtn" type="button" aria-label="Add game to home screen" hidden>INSTALL</button>
       <button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle sound">SOUND OFF</button>
@@ -374,6 +380,60 @@
   </header>
 
   <main>
+<section id="home" class="cover">
+ <div class="art"><img src="hq/city.webp" fetchpriority="high" alt="GramLeek inspecting a diamond above the city"><i></i><i></i></div>
+ <div class="lead">
+  <small data-ru="НЕОФИЦИАЛЬНЫЙ ИНСПЕКТОР TON">TON’S UNOFFICIAL INSPECTOR</small>
+  <h1 aria-label="GramLeek"><svg viewBox="0 0 550 244" aria-hidden="true"><g transform="skewX(-10) translate(45 0)" font-family="Impact,Arial Black,Arial,sans-serif" font-weight="1000" font-size="152" stroke-width="5" paint-order="stroke">
+  <text x="0" y="115" textLength="455" lengthAdjust="spacingAndGlyphs" stroke="#fffbea" fill="#fffbea">GRAM</text>
+  <text x="0" y="233" textLength="421" lengthAdjust="spacingAndGlyphs" stroke="#c3ff30" fill="#c3ff30">LEEK</text></g></svg></h1>
+  <p data-ru="Один порей. Миллиард токенов. У всех есть алиби.">One leek. A billion tokens. Everyone has an alibi.</p>
+  <div class="buttons"><a class="action" href="#stickers"><span data-ru="Стикеры">Get stickers</span> ↓</a><a class="action ghost" href="#gramleaks"><span data-ru="Проверить токен">Scan a token</span> ↗</a></div>
+ </div>
+</section>
+<section id="stickers" class="shelf">
+ <div class="row"><div><small data-ru="01 / ДЛЯ TELEGRAM">01 / TELEGRAM COLLECTION</small><h2 data-ru="Стикеры">Sticker vault</h2></div>
+ <div class="buttons"><button id="all" aria-expanded="false" aria-controls="deck" class="action ghost">Show all</button><button class="action" id="pack" data-ru="Скачать ZIP ↓">Get pack ↓</button></div></div>
+ <div id="deck"></div>
+ <p class="note" data-ru="Нажми на стикер для просмотра и загрузки. В архиве 20 WebP и анимация WebM.">Tap a sticker to preview and download. The ZIP includes 20 WebP stickers and one WebM animation.</p>
+</section>
+<dialog id="preview"><form method="dialog"><button aria-label="Close">×</button></form><div id="stage"></div><h2 id="caption"></h2><a class="action" id="saveFile" download>Download ↓</a></dialog>
+      <section class="gramleaks" id="gramleaks">
+        <div class="gramleaks-inner">
+          <div class="case-intro">
+            <div class="case-number">GL</div>
+            <div class="section-kicker">GRAMLEAKS // OPEN CASE FILE</div>
+            <h2 class="section-title">PASTE THE CONTRACT.<br>READ THE CHAIN.</h2>
+            <p class="section-copy">Concentration, largest holder and admin state. <strong>Evidence first. Drama after.</strong></p>
+            <div class="case-meta"><span>FILE <b id="caseNumber">UNOPENED</b></span><span>UTC <b id="caseDate">—</b></span></div>
+            <ul class="case-points"><li>top-wallet concentration</li><li>largest visible position</li><li>admin and mint state</li></ul><a href="https://gramleek-game.vercel.app/" class="action ghost" data-ru="Терминал ↗">Research terminal ↗</a>
+          </div>
+          <div class="scanner">
+            <div class="section-kicker cold">QUICK DISTRIBUTION SCAN</div>
+            <form class="scan-form" id="scanForm">
+              <label class="sr-only" for="scanAddress">TON jetton contract</label>
+              <input class="scan-input" id="scanAddress" autocomplete="off" spellcheck="false" value="EQAmoQqDz6woBJ1dvwFl14PHdD6CE3eVMd58INFRKp3n9Ycw" placeholder="TON JETTON CONTRACT" />
+              <button class="scan-btn" id="scanBtn" type="submit">OPEN CASE →</button>
+            </form>
+            <div class="scan-progress" id="scanProgress" aria-live="polite">
+              <div class="scan-progress-copy"><span id="scanProgressLabel">WAITING</span><b id="scanProgressValue">0%</b></div>
+              <div class="scan-progress-track"><div class="scan-progress-fill" id="scanProgressFill"></div></div>
+            </div>
+            <div class="scan-presets"><button class="scan-preset" id="scanLeek" type="button">USE $LEEK CONTRACT</button><span class="fineprint">Public TON Center data · 1 request/second without API key</span></div>
+            <div class="scan-result" id="scanResult" aria-live="polite">
+              <div class="scan-summary">
+                <div class="scan-stat"><span>TOP 10 SHARE</span><b id="scanTop10">—</b></div>
+                <div class="scan-stat"><span>LARGEST WALLET</span><b id="scanLargest">—</b></div>
+                <div class="scan-stat"><span>VISIBLE WALLETS</span><b id="scanWallets">—</b></div>
+              </div>
+              <div class="verdict" id="scanVerdictBox"><b id="scanVerdict">CASE PENDING</b><span id="scanVerdictText">The chain has not testified yet.</span><small id="scanMeta">—</small></div><div id="evidence"></div>
+            </div>
+            <div class="scan-error" id="scanError" role="alert"></div>
+          </div>
+        </div>
+      </section>
+
+
     <section class="shell hero" id="play">
       <div class="hero-copy">
         <div class="build-stamp" id="heroStamp">PUBLIC PROTOTYPE // BURN NOT LIVE</div>
@@ -524,41 +584,6 @@
         </div>
       </section>
 
-      <section class="gramleaks" id="gramleaks">
-        <div class="gramleaks-inner">
-          <div class="case-intro">
-            <div class="case-number">GL</div>
-            <div class="section-kicker">GRAMLEAKS // OPEN CASE FILE</div>
-            <h2 class="section-title">PASTE THE CONTRACT.<br>READ THE CHAIN.</h2>
-            <p class="section-copy">Concentration, largest holder and admin state. <strong>Evidence first. Drama after.</strong></p>
-            <div class="case-meta"><span>FILE <b id="caseNumber">UNOPENED</b></span><span>UTC <b id="caseDate">—</b></span></div>
-            <ul class="case-points"><li>top-wallet concentration</li><li>largest visible position</li><li>admin and mint state</li></ul>
-          </div>
-          <div class="scanner">
-            <div class="section-kicker cold">QUICK DISTRIBUTION SCAN</div>
-            <form class="scan-form" id="scanForm">
-              <label class="sr-only" for="scanAddress">TON jetton contract</label>
-              <input class="scan-input" id="scanAddress" autocomplete="off" spellcheck="false" value="EQAmoQqDz6woBJ1dvwFl14PHdD6CE3eVMd58INFRKp3n9Ycw" placeholder="TON JETTON CONTRACT" />
-              <button class="scan-btn" id="scanBtn" type="submit">OPEN CASE →</button>
-            </form>
-            <div class="scan-progress" id="scanProgress" aria-live="polite">
-              <div class="scan-progress-copy"><span id="scanProgressLabel">WAITING</span><b id="scanProgressValue">0%</b></div>
-              <div class="scan-progress-track"><div class="scan-progress-fill" id="scanProgressFill"></div></div>
-            </div>
-            <div class="scan-presets"><button class="scan-preset" id="scanLeek" type="button">USE $LEEK CONTRACT</button><span class="fineprint">Public TON Center data · 1 request/second without API key</span></div>
-            <div class="scan-result" id="scanResult" aria-live="polite">
-              <div class="scan-summary">
-                <div class="scan-stat"><span>TOP 10 SHARE</span><b id="scanTop10">—</b></div>
-                <div class="scan-stat"><span>LARGEST WALLET</span><b id="scanLargest">—</b></div>
-                <div class="scan-stat"><span>VISIBLE WALLETS</span><b id="scanWallets">—</b></div>
-              </div>
-              <div class="verdict" id="scanVerdictBox"><b id="scanVerdict">CASE PENDING</b><span id="scanVerdictText">The chain has not testified yet.</span><small id="scanMeta">—</small></div>
-            </div>
-            <div class="scan-error" id="scanError" role="alert"></div>
-          </div>
-        </div>
-      </section>
-
       <section class="panel ranking cold" id="ranking">
         <div class="ranking-head">
           <div><div class="section-kicker cold">GLOBAL HIGH-SCORE WALL</div><h2 class="section-title">SHAME &amp; GLORY</h2></div>
@@ -580,25 +605,32 @@
       </section>
 
       <section class="manifest">
-        <div class="manifest-quote"><blockquote>WE'RE NOT A VEGETABLE. <span>WE'RE THE THING THAT EATS VEGETABLES.</span></blockquote><p>Playable prototype. Public wallets. Chain data. No fake utility.</p></div>
-        <div class="build-tape" id="builds"><div class="section-kicker acid">PUBLIC BUILD TAPE</div><div class="tape-row"><time>BUILD 09</time><span>Proof of play, trophy cards, case files and combat juice</span></div><div class="tape-row"><time>BUILD 08.2</time><span>Landscape screen recovery + clear lower combat zone</span></div><div class="tape-row"><time>BUILD 08.1</time><span>Manual aim + continuous auto-fire + mobile combat pass</span></div><div class="tape-row"><time>BUILD 08</time><span>Three-act LEEKed IN run + final boss</span></div><div class="tape-row"><time>ON-CHAIN</time><span>15M LEEK sent to the public void wallet — independent of prototype gameplay</span></div></div>
+        <div class="manifest-quote"><blockquote>EVERYTHING EVENTUALLY <span>GETS LEEKED.</span></blockquote><p>Playable prototype. Public wallets. Chain data. No fake utility.</p></div>
+        <div class="build-tape" id="builds"><div class="section-kicker acid">PUBLIC BUILD TAPE</div><div class="tape-row"><time>BUILD 10</time><span>Inspector HQ, sticker vault, wallet links and shareable concentration reports</span></div><div class="tape-row"><time>BUILD 09</time><span>Proof of play, trophy cards, case files and combat juice</span></div><div class="tape-row"><time>BUILD 08.2</time><span>Landscape screen recovery + clear lower combat zone</span></div><div class="tape-row"><time>BUILD 08.1</time><span>Manual aim + continuous auto-fire + mobile combat pass</span></div><div class="tape-row"><time>BUILD 08</time><span>Three-act LEEKed IN run + final boss</span></div><div class="tape-row"><time>ON-CHAIN</time><span>15M LEEK sent to the public void wallet — independent of prototype gameplay</span></div></div>
       </section>
     </div>
-  </main>
+  <section class="coffee" id="cafe">
+ <img src="hq/cafe.webp" loading="lazy" alt="GramLeek taking a coffee break">
+ <div><small>LEEK CAFÉ / TELEGRAM</small><h2 data-ru="После смены">Off duty</h2>
+ <p data-ru="Заходи в кафе. Покажи свой рекорд или предложи новый стикер.">Pull up a chair. Bring your high score or pitch the next sticker.</p>
+ <a class="action" href="https://t.me/LeekCafe" data-ru="Войти в кафе ↗">Join Leek Café ↗</a></div>
+</section>
+</main>
 
-  <footer class="shell"><span>GRAMLEEK // BUILT IN PUBLIC ON GRAM</span><span class="footer-links"><a href="#play">PLAY</a><a href="#proof">PROOF</a><a href="#gramleaks">GRAMLEAKS</a><a href="#ranking">RANK</a><a href="https://t.me/LeekCafe" target="_blank" rel="noopener noreferrer">CAFÉ</a></span></footer>
+  <footer class="shell"><a href="https://t.me/GramLeekBot">@GramLeekBot ↗</a><span>GRAMLEEK // INDEPENDENT TON COMMUNITY PROJECT</span><span class="footer-links"><a href="#play">PLAY</a><a href="#proof">PROOF</a><a href="#gramleaks">GRAMLEAKS</a><a href="#ranking">RANK</a><a href="https://t.me/LeekCafe" target="_blank" rel="noopener noreferrer">CAFÉ</a></span></footer>
 
   <nav class="mobile-dock" aria-label="Quick actions">
-    <a href="#play"><b>▶</b><span>PLAY</span></a>
-    <a href="#ranking" class="rank-shortcut" aria-label="Ranking"><b>🏆</b><span>RANK</span></a>
+    <a href="#stickers"><b>✦</b><span>STICKERS</span></a><a href="#play"><b>▶</b><span>PLAY</span></a>
+    <a href="#gramleaks"><b>◎</b><span>SCAN</span></a>
     <button class="copy" id="mobileCopyContract" type="button"><b>CA</b><span>COPY</span></button>
-    <a class="trade" href="https://dedust.io/coins/EQAmoQqDz6woBJ1dvwFl14PHdD6CE3eVMd58INFRKp3n9Ycw" target="_blank" rel="noopener noreferrer"><b>↗</b><span>DeDust</span></a>
+    
     <a href="https://t.me/LeekCafe" target="_blank" rel="noopener noreferrer"><b>☕</b><span>CAFÉ</span></a>
   </nav>
 
   <canvas id="shareCardCanvas" width="1200" height="630" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://telegram.org/js/telegram-web-app.js?63"></script>
   <script>
   "use strict";
 
@@ -616,7 +648,7 @@
     toncenter:"https://toncenter.com/api/v3",
     supabaseUrl:"https://iicdizirejrnxwcuncff.supabase.co",
     supabaseKey:"sb_publishable_4wv5GJKS0Z_mxq-2or9icQ_lYdcK1VJ",
-    telegramBotUsername:"",
+    telegramBotUsername:"GramLeekBot",
     maxEventLog:1800
   };
 
@@ -753,9 +785,9 @@
     ["TOP 10 SHARE","ДОЛЯ ТОП-10"],["LARGEST WALLET","КРУПНЕЙШИЙ КОШЕЛЁК"],["VISIBLE WALLETS","ВИДИМЫЕ КОШЕЛЬКИ"],["CASE PENDING","ДЕЛО ОЖИДАЕТ"],["The chain has not testified yet.","Блокчейн ещё не дал показаний."],
     ["GLOBAL HIGH-SCORE WALL","ГЛОБАЛЬНАЯ ТАБЛИЦА РЕКОРДОВ"],["SHAME & GLORY","ПОЗОР И СЛАВА"],["DATABASE","БАЗА ДАННЫХ"],["CHECKING…","ПРОВЕРКА…"],["GLOBAL BEST RUN","ЛУЧШИЙ ЗАБЕГ В МИРЕ"],["GAME KILLS RECORDED","ЗАПИСАНО УБИЙСТВ"],["COMPLETED RUNS","ЗАВЕРШЁННЫЕ ЗАБЕГИ"],["Signature","Подпись"],["Country","Страна"],
     ["Global scores are written to Supabase with the public publishable key. Row-level security controls anonymous access. If the database is unavailable, your result remains local and shareable.","Глобальные результаты записываются в Supabase с публичным ключом. Политики доступа на уровне строк контролируют анонимную запись. Если база недоступна, результат остаётся локальным и им можно поделиться."],
-    ["WE'RE NOT A VEGETABLE.","МЫ НЕ ОВОЩ."],["WE'RE THE THING THAT EATS VEGETABLES.","МЫ ТО, ЧТО ЕСТ ОВОЩИ."],["Playable prototype. Public wallets. Chain data. No fake utility.","Играбельный прототип. Публичные кошельки. Данные блокчейна. Никакой выдуманной пользы."],["PUBLIC BUILD TAPE","ПУБЛИЧНЫЙ ЖУРНАЛ СБОРОК"],
+    ["EVERYTHING EVENTUALLY","МЫ НЕ ОВОЩ."],["GETS LEEKED.","МЫ ТО, ЧТО ЕСТ ОВОЩИ."],["Playable prototype. Public wallets. Chain data. No fake utility.","Играбельный прототип. Публичные кошельки. Данные блокчейна. Никакой выдуманной пользы."],["PUBLIC BUILD TAPE","ПУБЛИЧНЫЙ ЖУРНАЛ СБОРОК"],
     ["Proof of play, trophy cards, case files and combat juice","Подтверждение игры, карточки результатов, дела и больше боевого драйва"],["Landscape screen recovery + clear lower combat zone","Восстановление альбомного режима + чистая нижняя зона боя"],["Manual aim + continuous auto-fire + mobile combat pass","Ручной прицел + непрерывный автоогонь + мобильная доработка боя"],["Three-act LEEKed IN run + final boss","Трёхактный забег LEEKed IN + финальный босс"],["15M LEEK sent to the public void wallet — independent of prototype gameplay","15M LEEK отправлено в публичный void-кошелёк — отдельно от игры прототипа"],
-    ["GRAMLEEK // BUILT IN PUBLIC ON GRAM","GRAMLEEK // СТРОИМ ОТКРЫТО НА GRAM"],["PLAY","ИГРАТЬ"],["PROOF","ДОКАЗАТЕЛЬСТВА"],["RANK","РЕЙТИНГ"],["COPY","КОПИРОВАТЬ"],["Ranking","Рейтинг"],["Quick actions","Быстрые действия"],
+    ["GRAMLEEK // INDEPENDENT TON COMMUNITY PROJECT","GRAMLEEK // СТРОИМ ОТКРЫТО НА GRAM"],["PLAY","ИГРАТЬ"],["PROOF","ДОКАЗАТЕЛЬСТВА"],["RANK","РЕЙТИНГ"],["COPY","КОПИРОВАТЬ"],["Ranking","Рейтинг"],["Quick actions","Быстрые действия"],
     ["Top-down action game. Move with WASD or left joystick, set the automatic firing direction with mouse or right pad.","Экшен с видом сверху. Двигайся WASD или левым стиком, направление автоогня задавай мышью или правым падом."],["Shareable run trophy","Карточка результата для публикации"],["Unlocked run badges","Разблокированные достижения"],["Live GramLeek impact ticker","Live-лента GramLeek"]
   ]);
 
@@ -812,12 +844,12 @@
     const items=currentLang==="ru"?[
       `ЭТОТ ЗАБЕГ: ${kills} УБИЙСТВ`,
       burnDataReady?`VOID-КОШЕЛЁК: ${human(liveBurned)} LEEK // ИГРА НЕ ПОДКЛЮЧЕНА`:"VOID-КОШЕЛЁК: ПОДКЛЮЧЕНИЕ",
-      globalDataReady?`ВСЕ ЗАБЕГИ: ${human(total)} УБИЙСТВ`:"ВСЕ ЗАБЕГИ: ПОДКЛЮЧЕНИЕ",
+      globalDataReady?`ВСЕ ЗАБЕГИ: ${human(total)} УБИЙСТВ`:"ВСЕ ЗАБЕГИ: —",
       last?`ПОСЛЕДНИЙ ЗАБЕГ: ${Math.round(Number(last.score)||0).toLocaleString()} ОЧКОВ · ${Math.round(Number(last.kills)||0)} УБИЙСТВ`:"ПОСЛЕДНИЙ ЗАБЕГ: НЕТ"
     ]:[
       `THIS RUN: ${kills} KILLS`,
       burnDataReady?`VOID WALLET: ${human(liveBurned)} LEEK // GAMEPLAY LINK OFF`:"VOID WALLET: CONNECTING",
-      globalDataReady?`ALL RUNS: ${human(total)} RECORDED KILLS`:"GLOBAL RUNS: CONNECTING",
+      globalDataReady?`ALL RUNS: ${human(total)} RECORDED KILLS`:"GLOBAL RUNS: —",
       last?`LAST RUN: ${Math.round(Number(last.score)||0).toLocaleString()} SCORE · ${Math.round(Number(last.kills)||0)} KILLS`:"LAST RUN: NONE"
     ];
     const signature=items.join("|");if(signature===tickerSignature)return;tickerSignature=signature;
@@ -829,7 +861,7 @@
     const kills=Number(state?.kills)||0,last=lastImpactRun;
     $("impactRunKills").textContent=kills.toLocaleString();
     $("impactPendingBurn").textContent=currentLang==="ru"?"НЕ АКТИВЕН":"NOT LIVE";
-    $("impactGlobalKills").textContent=globalDataReady?Math.round(Number(globalStats.totalBurned)||0).toLocaleString():uiText("CONNECTING");
+    $("impactGlobalKills").textContent=globalDataReady?Math.round(Number(globalStats.totalBurned)||0).toLocaleString():"—";
     $("impactLastScore").textContent=last?Math.round(last.score).toLocaleString():uiText("NONE");
     $("navLive").textContent=`${kills.toLocaleString()} ${tr("live")}`;
     $("navLive").classList.toggle("active",!!state?.running&&!state?.ended);
@@ -882,7 +914,7 @@
       }
       renderShareCard(lastCompletedRun,$("trophyPreview"));renderRunBadges(lastCompletedRun);
     }
-    applyStaticLanguage(currentLang);syncIdentity("rank");syncResultSubmitUi();
+    applyStaticLanguage(currentLang);localizeDesk();syncIdentity("rank");syncResultSubmitUi();
   }
 
   $("langEn").addEventListener("click",()=>setLanguage("en"));
@@ -1114,7 +1146,7 @@
 
   function challengeUrl(run){
     const payload=challengePayload(run);
-    if(CONFIG.telegramBotUsername)return `https://t.me/${CONFIG.telegramBotUsername}?startapp=${encodeURIComponent(payload)}`;
+    if(isTelegramMiniApp&&CONFIG.telegramBotUsername)return `https://t.me/${CONFIG.telegramBotUsername}?startapp=${encodeURIComponent(payload)}`;
     const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("duel",payload);return url.toString();
   }
 
@@ -1691,8 +1723,9 @@
     renderImpact();
   }
 
+  let canvasVisible=true; if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{canvasVisible=entry.isIntersecting}).observe(canvas);
   function frame(now){
-    const dt=Math.min(.033,Math.max(0,(now-lastFrame)/1000));lastFrame=now;updateGame(dt);drawGame();requestAnimationFrame(frame);
+    const dt=Math.min(.033,Math.max(0,(now-lastFrame)/1000));lastFrame=now;if(state.running||gameFullscreen||canvasVisible){updateGame(dt);drawGame();}requestAnimationFrame(frame);
   }
 
   /* ===================== END RUN + PROOF ===================== */
@@ -1751,7 +1784,7 @@
   }
 
   addEventListener("keydown",event=>{
-    const key=event.key.toLowerCase();keys[key]=true;
+    if(!state.running||state.ended||event.target.matches?.("input,textarea,select")||$("preview").open)return;const key=event.key.toLowerCase();keys[key]=true;
     if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(key))event.preventDefault();
     if((key==="escape"||key==="p")&&state.running&&!state.ended){state.paused?resumeGame():pauseGame()}
   });
@@ -1911,7 +1944,7 @@
     const decimals=Number(meta.decimals??master?.decimals??(clean===CONFIG.contract?CONFIG.decimals:9));
     let totalRaw=numberRaw(master?.total_supply??master?.totalSupply);
     if(!totalRaw&&clean===CONFIG.contract)totalRaw=CONFIG.totalSupply*(10**CONFIG.decimals);
-    if(!totalRaw)totalRaw=rows.reduce((sum,row)=>sum+numberRaw(row.balance),0);
+    if(!master||!rows.length||!(totalRaw>0)||rows.reduce((sum,row)=>sum+numberRaw(row.balance),0)>totalRaw*1.000001)throw new Error("INCOMPLETE");
     const top10Raw=rows.slice(0,10).reduce((sum,row)=>sum+numberRaw(row.balance),0),largestRaw=numberRaw(rows[0]?.balance),top10=totalRaw?top10Raw/totalRaw*100:0,largest=totalRaw?largestRaw/totalRaw*100:0;
     return {address:clean,rows,decimals,totalRaw,top10,largest,name:meta.name||master?.name||"UNKNOWN JETTON",symbol:meta.symbol||master?.symbol||"?",mintable:master?.mintable,admin:master?.admin_address||master?.admin||""};
   }
@@ -1919,7 +1952,7 @@
   let lastScanData=null;
 
   function renderScan(data){
-    lastScanData=data;
+    lastScanData=data;showEvidence(data);
     $("scanTop10").textContent=data.top10.toFixed(2)+"%";$("scanLargest").textContent=data.largest.toFixed(2)+"%";$("scanWallets").textContent=data.rows.length+(data.rows.length>=100?"+":"");
     let level="Low",title=tr("verdictLow"),copy=tr("verdictLowText");
     if(data.top10>=55){level="High";title=tr("verdictHigh");copy=tr("verdictHighText")}
@@ -1933,7 +1966,7 @@
   }
 
   $("scanForm").addEventListener("submit",async event=>{
-    event.preventDefault();const button=$("scanBtn");openCaseFile();$("scanError").textContent="";$("scanResult").classList.remove("show");$("scanVerdictBox").classList.remove("whale");button.disabled=true;button.textContent=uiText("SCANNING…");setScanProgress(4,"VALIDATING CONTRACT");toast(tr("scanLoading"));
+    event.preventDefault();lastScanData=null;const button=$("scanBtn");if(button.disabled)return;openCaseFile();$("scanError").textContent="";$("scanResult").classList.remove("show");$("scanVerdictBox").classList.remove("whale");button.disabled=true;button.textContent=uiText("SCANNING…");setScanProgress(4,"VALIDATING CONTRACT");toast(tr("scanLoading"));
     try{renderScan(await scanJetton($("scanAddress").value))}
     catch(error){setScanProgress(100,"SCAN FAILED");$("scanError").textContent=error.message==="INVALID_ADDRESS"?tr("scanInvalid"):tr("scanFailed")}
     finally{button.disabled=false;button.textContent=tr("scan")}
@@ -2014,13 +2047,13 @@
 
   function renderCareer(){
     $("careerBestRun").textContent=Math.round(globalStats.bestRun).toLocaleString();$("careerTotalBurned").textContent=Math.round(globalStats.totalBurned).toLocaleString();$("careerTotalRuns").textContent=Math.round(globalStats.totalRuns).toLocaleString();
-    renderImpact();
+    if(!globalDataReady)for(const id of ["careerBestRun","careerTotalBurned","careerTotalRuns"])$(id).textContent="—";renderImpact();
   }
 
   function renderRanking(){
     const list=$("rankList"),rows=[...globalRanking];
     if(lastCompletedRun&&!runSubmitted)rows.unshift({local:true,name:($("rankName").value||"YOU").slice(0,18),country:$("rankCountry").value||"",score:lastCompletedRun.score,kills:lastCompletedRun.kills});
-    if(!rows.length){list.innerHTML=`<div class="rank-empty">${escapeHtml(tr("empty"))}</div>`;return}
+    if(!rows.length&&!globalDataReady){list.textContent=currentLang==="ru"?"Глобальные результаты недоступны. Игра доступна локально.":"Global scores unavailable. You can still play locally.";return}if(!rows.length){list.innerHTML=`<div class="rank-empty">${escapeHtml(tr("empty"))}</div>`;return}
     list.innerHTML=rows.slice(0,100).map((row,index)=>`
       <div class="rank-row${row.local?" me":""}">
         <div class="rank-pos">${row.local?uiText("LOCAL"):"#"+(index+1)}</div>
@@ -2108,11 +2141,75 @@
 
   /* ===================== INIT ===================== */
   function init(){
-    setupBoot();
+    $("bootScreen")?.remove();
     $("rankName").value=localStorage.getItem("leeked-signature")||"";
     setupTelegram();populateCountries();resetGame();setLanguage(currentLang);syncIdentity("rank");syncResultSubmitUi();loadSupply();refreshGlobalData();requestAnimationFrame(frame);
   }
+  const stickers=['Make it rain','Facepalm','Love','Popcorn','Salute','To the moon','You','Approved','LOL','Rage','Tears','Sleep','Coffee','Side eye','Diamond','Cash','Research','DJ','Punch','Victory','Coding'];
+const assets=[0,6,4,11,2,13,1,3,5,7,8,9,10,12,14,15,16,17,18,19,20].map((id,i)=>({
+ url:id?'hq/'+String(id).padStart(2,'0')+'.webp':'hq/cash.webm',title:stickers[i]
+}));
+for(const {url,title} of assets){
+ const b=document.createElement('button'),img=new Image();
+ img.alt=title;img.loading='lazy';img.src=url.endsWith('webm')?'hq/15.webp':url;
+ b.append(img);$('deck').append(b);
+ b.onclick=()=>{
+  const media=url.endsWith('webm')?document.createElement('video'):new Image();
+  if(media.tagName==='VIDEO'){media.muted=true;media.autoplay=!reducedMotion;media.controls=true;media.playsInline=true;media.loop=true;media.poster=img.src}
+  media.src=url;$('stage').replaceChildren(media);$('caption').textContent=title;
+  $('saveFile').href=url;$('saveFile').download='GramLeek-'+title+'.'+url.split('.').pop();$('preview').showModal()
+ };
+}
+$('preview').onclose=()=>$('stage').replaceChildren();
+function localizeDesk(){
+ const ru=currentLang==='ru';
+ document.querySelectorAll('[data-ru]').forEach(el=>{el.textContent=ru?el.dataset.ru:el.dataset.en});
+ $('all').textContent=$('deck').classList.contains('expanded')?(ru?'Свернуть':'Show less'):(ru?'Все 21':'View all 21');
+ $('saveFile').textContent=ru?'Скачать ↓':'Download ↓'
+}
+document.querySelectorAll('[data-ru]').forEach(el=>el.dataset.en=el.textContent);
+$('all').onclick=()=>{$('all').setAttribute('aria-expanded',$('deck').classList.toggle('expanded'));localizeDesk()};
+// ZIP store mode, built locally from the same files the visitor previews.
+function archive(entries){
+ const parts=[],directory=[];let offset=0;
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ for(const [name,bytes] of entries){
+  let crc=-1;
+  for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const common=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),0,0],label=new TextEncoder().encode(name);
+  const local=new Uint8Array([80,75,3,4,...common,...label]);
+  parts.push(local,bytes);directory.push(80,75,1,2,20,0,...common,...Array(10).fill(0),...u32(offset),...label);
+  offset+=local.length+bytes.length;
+ }
+ return new Blob([...parts,new Uint8Array(directory),new Uint8Array([80,75,5,6,0,0,0,0,...u16(entries.length),...u16(entries.length),...u32(directory.length),...u32(offset),0,0])],{type:'application/zip'})
+}
+$('pack').onclick=async()=>{
+ $('pack').disabled=true;$('pack').textContent='…';
+ try{
+  const entries=await Promise.all(assets.map(async({url,title})=>{const res=await fetch(url);if(!res.ok)throw Error();return [title+'.'+url.split('.').pop(),new Uint8Array(await res.arrayBuffer())]}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(archive(entries));a.download='GramLeek-21.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch{toast(currentLang==='ru'?'Повторите загрузку':'Download failed. Please retry.')}
+ finally{$('pack').disabled=false;localizeDesk()}
+};
+function showEvidence(data){
+ const e=$('evidence'),ru=currentLang==='ru',summary=document.createElement('summary'),box=document.createElement('details');
+ const pct=n=>(100*data.rows.slice(0,n).reduce((s,r)=>s+Number(r.balance),0)/data.totalRaw).toFixed(2)+'%';
+ const stats=[10,20,50].map(n=>'Top '+n+' · '+pct(n)).join('  /  ');
+ summary.textContent=stats+' ▾';box.append(summary);
+ const note=document.createElement('p');note.className='note';note.textContent=ru?'Включены пулы и биржи. Адрес не равен человеку.':'Includes pools and exchanges. Wallets are not necessarily unique people.';
+ for(const [i,row] of data.rows.slice(0,50).entries()){
+  const id=row.owner||row.owner_address||row.address;if(typeof id!=='string')continue;
+  const a=document.createElement('a');a.href='https://tonviewer.com/'+encodeURIComponent(id);a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=(i+1)+'. '+id.slice(0,10)+'…'+id.slice(-6)+'   '+(100*Number(row.balance)/data.totalRaw).toFixed(3)+'% ↗';box.append(a)
+ }
+ const share=document.createElement('a'),link='https://tonviewer.com/'+encodeURIComponent(data.address);
+ share.className='action';share.href='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('GramLeaks · '+data.symbol+'\n'+stats+'\nTON Center · '+new Date().toISOString().slice(0,10)+' · Includes liquidity pools.\nhttps://gramleek.xyz/#gramleaks');share.target='_blank';share.rel='noopener';share.textContent=ru?'Отправить в Telegram ↗':'Share on Telegram ↗';
+ const inspect=document.createElement('a');inspect.href=link;inspect.textContent='Tonviewer ↗';inspect.className='action ghost';inspect.target='_blank';inspect.rel='noopener';
+ e.replaceChildren(box,note,share,inspect)
+}
+
   init();
+  if(challengeData&&!location.hash)$("gameTerminal").scrollIntoView();
   </script>
 </body>
 </html>
